@@ -1,0 +1,339 @@
+/* ------------------------------
+   CSS VARIABLES (New!)
+------------------------------ */
+:root {
+  --color-primary: #0288d1; /* Blue */
+  --color-primary-dark: #01579b; /* Dark Blue */
+  --color-accent: #00bfa6; /* Teal - new accent color for fun elements */
+  --color-text-dark: #333;
+  --color-background-light: #fafafa;
+  --color-background-alt: #e1f5fe;
+  --spacing-unit: 10px;
+}
+
+/* ------------------------------
+   GLOBAL STYLES
+------------------------------ */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--color-text-dark);
+  background: var(--color-background-light);
+}
+h1, h2, h3 {
+  margin: 0;
+}
+a {
+  text-decoration: none;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: var(--color-primary); /* Uses Variable */
+  color: #fff;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: var(--color-primary-dark); /* Uses Variable */
+  transform: scale(1.05);
+}
+.btn-accent { /* New button style for fun/contact */
+    background: var(--color-accent);
+}
+.btn-accent:hover {
+    background: #00897b;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes pulse { /* New animation for exciting elements */
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+/* ------------------------------
+   NAVBAR (Uses Variable)
+------------------------------ */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-primary);
+  padding: 15px 10%;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.navbar .logo {
+  font-weight: bold;
+  color: white;
+  font-size: 1.5rem; /* Slightly larger logo */
+}
+.nav-links a {
+  color: white;
+  margin-left: 20px;
+  transition: opacity 0.3s;
+}
+.nav-links a:hover {
+  opacity: 0.7;
+}
+
+
+/* ------------------------------
+   HOME PAGE (More Exciting)
+------------------------------ */
+.hero {
+  height: 90vh; /* Reduced height to show more below */
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  animation: fadeIn 1s ease;
+  color: white; /* Text contrast */
+  position: relative;
+}
+.hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  animation: pulse 4s infinite ease-in-out; /* Exciting effect */
+}
+.hero p {
+  max-width: 600px;
+  margin-bottom: 30px;
+  font-size: 1.2rem;
+}
+.value-proposition { /* New Section */
+    padding: 40px 10%;
+    background: white;
+    text-align: center;
+}
+.value-proposition .stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin-top: 30px;
+}
+.value-proposition .stat {
+    flex-basis: 30%;
+    border-left: 3px solid var(--color-accent);
+    padding-left: 20px;
+    text-align: left;
+}
+.value-proposition .stat h3 {
+    color: var(--color-primary);
+    font-size: 2rem;
+}
+
+
+.featured {
+  padding: 60px 10%;
+  background: var(--color-background-light);
+  animation: slideUp 1s ease;
+}
+.featured h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  color: var(--color-text-dark);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Minwidth increased slightly */
+  gap: 30px; /* Increased gap */
+}
+.card {
+  background: white;
+  border-radius: 12px; /* Smoother corners */
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px); /* Changed to lift effect */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.card img {
+  width: 100%;
+  height: 200px; /* Fixed height for consistency */
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+}
+.card h3 {
+  margin: 15px 15px 5px;
+  color: var(--color-primary);
+}
+.card p {
+  margin: 0 15px 15px;
+  color: #555;
+}
+
+/* ------------------------------
+   LISTINGS PAGE
+------------------------------ */
+.page-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin: 50px 0;
+  color: var(--color-primary-dark);
+}
+.listings-grid {
+  padding: 0 10% 60px;
+}
+
+/* ------------------------------
+   PROPERTY DETAIL (Enhanced Layout)
+------------------------------ */
+.property-detail {
+  padding: 60px 10%;
+  display: grid;
+  grid-template-columns: 1fr; /* Default to single column on mobile */
+  gap: 40px;
+  animation: fadeIn 1s ease;
+}
+.property-detail img {
+  width: 100%;
+  max-width: 900px; /* Constrained image size on large screens */
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.property-detail .price {
+  color: var(--color-accent); /* Price is exciting! */
+  font-size: 2em;
+  font-weight: bold;
+  margin: 10px 0 20px;
+}
+.property-detail .details {
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.features {
+    margin-top: 20px;
+}
+.features h3 {
+    margin-bottom: 10px;
+    color: var(--color-primary);
+}
+.features ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+.features li {
+    background: var(--color-background-alt);
+    padding: 8px 15px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+}
+.features li::before {
+    content: '⭐';
+    margin-right: 8px;
+}
+
+/* Desktop Layout for Detail Page */
+@media (min-width: 900px) {
+    .property-detail {
+        grid-template-columns: 2fr 1fr; /* Image wider than details section */
+        align-items: start;
+    }
+}
+
+
+/* ------------------------------
+   ABOUT PAGE
+------------------------------ */
+.about {
+  background: var(--color-background-alt);
+  padding: 100px 10%;
+  text-align: center;
+  animation: slideUp 1s ease;
+}
+.about h1 {
+  margin-bottom: 20px;
+}
+.about p {
+  max-width: 700px;
+  margin: 10px auto;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* ------------------------------
+   CONTACT PAGE (More Exciting)
+------------------------------ */
+.contact {
+  padding: 80px 10%;
+  text-align: center;
+  background: linear-gradient(to right, #f0f8ff, white);
+}
+.contact h1 {
+    color: var(--color-primary);
+    font-size: 3rem;
+}
+.contact p {
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 500px; /* Wider form */
+  margin: 0 auto;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+input, textarea {
+  margin: 10px 0;
+  padding: 15px; /* Larger padding */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+  transition: border-color 0.3s;
+}
+input:focus, textarea:focus {
+    border-color: var(--color-accent);
+    outline: none;
+}
+button {
+  background: var(--color-accent); /* Exciting color for button */
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+button:hover {
+  background: #00897b;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* ------------------------------
+   FOOTER (New!)
+------------------------------ */
+footer {
+    padding: 20px 10%;
+    background: var(--color-primary-dark);
+    color: white;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
